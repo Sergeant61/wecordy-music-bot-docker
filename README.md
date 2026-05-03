@@ -20,6 +20,22 @@ Etiketler: `latest`, `main`, ayrıca belirli sürümler için `sha-<commit>` kul
 
 ---
 
+## Windows (Docker Desktop)
+
+Konteynerler yine **Linux** imajıdır; Windows’ta [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) kullanın.
+
+1. Kurulumda **WSL 2** arka ucu önerilir (ayarlar: *Use the WSL 2 based engine*).
+2. Komutları **PowerShell**, **CMD** veya **WSL** terminalinde çalıştırabilirsiniz.
+3. `.env` oluşturma:
+   - PowerShell: `Copy-Item .env.example .env`
+   - CMD: `copy .env.example .env`
+4. `docker compose pull` / `docker compose up -d` adımları macOS / Linux ile aynıdır.
+5. Tarayıcı: **http://localhost:3000**
+
+Şirket ağı / güvenlik duvarı `localhost:3000` veya Docker’a engel olursa yöneticiye danışın. Eski Docker Desktop sürümlerinde `docker-compose` (tireli) görürseniz Compose V2 için `docker compose` (boşluklu) kullanın.
+
+---
+
 ## Hızlı başlangıç (gömülü MongoDB)
 
 ```bash
@@ -69,9 +85,10 @@ Bot komutları: [docs/commands-tr.md](docs/commands-tr.md)
 
 ## Sorun giderme
 
-- **`pull` hatası:** GHCR yolu tam küçük harf olmalı. Paket private değilse ek giriş gerekmez.
+- **`no matching manifest for linux/arm64`:** Eski imajlar yalnızca `amd64` için derlenmiş olabilir. Güncel sürüm `amd64` + `arm64` (Apple Silicon) destekler; `main`e yeni push sonrası `docker compose pull` tekrar deneyin. Geçici çözüm: `docker compose pull --platform linux/amd64` (yavaş emülasyon).
 - **503 / veritabanı:** Dahili Mongo’da `docker compose ps` ile `mongo`’yu kontrol edin. Harici Mongo’da `MONGO_URI`, güvenlik duvarı ve Atlas IP listesini kontrol edin.
 - **Loglar:** `docker compose logs -f app`
+- **Windows:** Docker Desktop + WSL 2 önerilir; bkz. yukarıdaki [Windows (Docker Desktop)](#windows-docker-desktop) bölümü.
 
 ---
 
