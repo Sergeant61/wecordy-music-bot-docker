@@ -1,0 +1,32 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - '27017:27017'
+
+  app:
+    image: ghcr.io/sergeant61/wecordy-music-bot-v2:latest
+    env_file:
+      - .env
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      MONGO_URI: mongodb://mongo:27017/wecordy_music
+      ENABLE_API: ${ENABLE_API:-true}
+      ENABLE_BOT: ${ENABLE_BOT:-true}
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-change-me-in-production}
+      PLAYLIST_IMPORT_MAX: ${PLAYLIST_IMPORT_MAX:-100}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      ENABLE_DASHBOARD: ${ENABLE_DASHBOARD:-true}
+      DASHBOARD_USERNAME: ${DASHBOARD_USERNAME:-admin}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:-wecordy}
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data: {}
